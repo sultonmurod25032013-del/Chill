@@ -1,0 +1,186 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #ddd;
+  display: flex;
+  justify-content: center;
+  background: #ddd;
+  display: flex;
+  justify-content: center; /* Центрирует по горизонтали */
+  align-items: center;     /* Центрирует по вертикали */
+  min-height: 100vh;       /* Важно: дает телу высоту во весь экран */
+  margin: 0;               /* Убирает лишние отступы браузера */
+}
+
+
+.phone {
+  width: 375px;
+  height: 812px; /* Фиксированная высота для теста, либо 100vh */
+  background: #fff;
+  display: flex;
+  flex-direction: column; /* Располагаем контент и меню друг под другом */
+  overflow: hidden;      /* Чтобы телефон не растягивался */
+  position: relative;
+}
+
+.app {
+  flex: 1;               /* Занимает всё свободное место выше меню */
+  overflow-y: auto;      /* Скролл только внутри этой области */
+  padding: 16px;
+}
+
+/* Icons */
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 22px;
+}
+
+.bell {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+}
+
+/* Search */
+.search-box {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #2979ff;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+}
+
+/* Sections */
+.section-title {
+  margin: 20px 0 10px;
+  font-size: 18px;
+}
+
+/* Horizontal cards */
+.horizontal-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.big-card {
+  min-width: 260px;
+  height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.big-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Story */
+.story {
+  display: flex;
+  gap: 12px;
+}
+
+.story-add,
+.story-item {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid #2979ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-add img,
+.story-item img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Popular */
+.popular {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.popular-card {
+  background: #f2f2f2;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.popular-card img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+.popular-card p {
+  padding: 6px;
+  font-size: 13px;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  width: 100%;           /* Теперь оно всегда равно ширине .phone */
+  height: 70px;
+  background: #2196f3;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-item img {
+  width: 22px;
+}
+
+.nav-item.active {
+  font-weight: bold;
+}
